@@ -13,3 +13,10 @@
 /tools/music/mml-watch-gui/script/*.xml
 /tools/music/ppmck/bin/define.inc
 /tools/music/ppmck/bin/effect.h
+
+# Audio ASM exported from the local base ROM
+/sfx/bgm/
+/sfx/effects/
+/sfx/dpcm/
+/sfx/local.asm
+/sfx/shared.asm

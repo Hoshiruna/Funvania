@@ -8,16 +8,16 @@ check bankcross off
     ; 00000 00: palette text expansions => patches.asm (!expandCHRanim)
     ; 04000 01: IRQ, Animation CHR => patches.asm
     ; 08000 02: data_misc.asm
-    ; 0c000 03:
-    ; 10000 04:
-    ; 14000 05: 
+    ; 0c000 03: sfx/dpcm | boss.asm
+    ; 10000 04: sfx/bgm
+    ; 14000 05: sfx/bgm
     ; 18000 06: 
     ; 1c000 07: 
     ; 20000 08: boss.asm 
     ; 24000 09: boss.asm 
     ; 28000 0a: text.asm 
     ; 2c000 0b: enemy.asm  
-    ; 30000 0c: music.asm | boss.asm 
+    ; 30000 0c: sfx/audio.asm | boss.asm
     ; 34000 0d: data_sprite.asm 
     ; 38000 0e: player.asm 
     ; LAST_BANK => label.asm    ; data_screens_compressed.asm has FreeSpace -> newLoad_X_preserveAll, MMC5Init
