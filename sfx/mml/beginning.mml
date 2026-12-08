@@ -1,0 +1,356 @@
+#TITLE Beginning
+#COMPOSER Konami
+#MAKER Konami
+#AUTO-BANKSWITCH 0
+// @nsf-ntsc-us 16639
+
+// Castlevania III, sound $4F. Music and DPCM samples by Konami.
+// One sixteenth note lasts 7 NTSC frames.
+// A and B spell out the first pass because the original changes timbre on repeat.
+
+// Pulse volume and duty envelopes.
+@v40 = { 9 8 7 6 5 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 3 2 1 }
+@v41 = { 2 3 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 3 3 3 3 3 3 3 2 }
+@v42 = { 4 5 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 5 5 5 5 5 5 4 4 4 4 4 4 3 3 3 3 3 3 2 2 2 2 2 2 1 }
+@v43 = { 4 5 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 5 5 5 5 5 5 5 4 4 4 4 4 4 4 3 3 3 3 3 3 3 2 2 2 2 2 2 2 1 }
+@v44 = { 7 6 5 4 3 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1 }
+@v45 = { 2 3 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 3 3 3 3 3 3 3 2 }
+@v46 = { 8 7 6 5 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 3 3 2 2 1 }
+@v47 = { 7 6 5 4 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 2 2 2 2 2 2 2 2 1 }
+@v48 = { 8 7 6 5 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 3 3 3 3 3 3 3 3 2 }
+@v49 = { 8 7 6 5 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 3 3 3 3 3 2 }
+@v50 = { 5 4 3 3 3 3 3 3 3 3 3 3 3 3 3 2 2 2 2 2 2 2 2 1 }
+@v51 = { 7 6 5 4 3 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1 }
+@v52 = { 2 1 }
+@v53 = { 2 3 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 3 }
+@v54 = { 3 2 }
+@v55 = { 4 5 6 6 6 6 6 6 6 6 6 5 5 5 5 5 5 5 4 }
+@v56 = { 6 5 4 3 3 3 3 3 3 3 3 3 3 3 3 3 3 2 2 1 }
+@v57 = { 7 6 5 4 3 2 2 2 2 2 2 2 1 }
+@v58 = { 7 6 5 4 3 2 2 2 2 2 2 2 2 2 2 1 }
+@v59 = { 7 6 5 4 3 3 3 3 3 3 3 3 1 }
+@v60 = { 7 6 5 4 3 3 3 3 3 3 3 3 3 1 }
+@v61 = { 8 7 6 5 4 3 3 3 3 3 3 3 2 2 1 }
+@v62 = { 8 7 6 5 4 4 4 4 4 4 4 4 4 3 3 3 2 2 2 1 }
+@v63 = { 8 7 6 5 4 4 4 4 4 4 4 4 4 4 4 4 3 }
+@v64 = { 8 7 6 5 4 4 4 4 4 4 4 4 4 4 4 4 4 3 3 2 }
+@v65 = { 8 7 6 5 5 5 5 5 5 5 5 5 5 5 5 5 5 4 4 3 }
+@v66 = { 2 3 4 4 4 4 4 4 4 4 4 4 3 }
+@v67 = { 4 5 6 6 6 6 6 6 5 }
+@v68 = { 6 5 4 3 3 3 3 3 3 3 3 3 2 }
+@v69 = { 7 6 5 4 3 2 2 2 1 }
+@v70 = { 7 6 5 4 3 2 2 2 2 2 1 }
+@v71 = { 7 6 5 4 3 3 3 3 1 }
+@v72 = { 7 6 5 4 3 3 3 3 3 1 }
+@v73 = { 8 7 6 5 4 3 3 3 2 2 1 }
+@v74 = { 8 7 6 5 4 4 4 4 4 3 3 3 2 }
+@v75 = { 13 8 7 6 5 4 3 2 1 0 }
+@v76 = { 3 2 1 }
+@v77 = { 4 3 2 1 }
+@v78 = { 4 5 6 6 6 5 }
+@v79 = { 5 4 3 2 1 }
+@v80 = { 5 4 3 3 3 2 }
+@v81 = { 6 5 4 3 2 1 }
+@v82 = { 6 5 4 3 3 2 1 }
+@v83 = { 7 6 5 4 3 1 }
+@v84 = { 7 6 5 4 3 2 1 }
+@v85 = { 8 7 6 5 4 1 }
+@v86 = { 8 7 6 5 4 3 2 }
+@v87 = { 8 7 6 5 4 4 3 }
+@v88 = { 10 5 4 3 2 1 }
+@v89 = { 11 6 5 4 3 2 1 }
+@v90 = { 12 7 6 5 4 3 2 }
+@0 = { 0 1 }
+@1 = { 1 0 }
+@2 = { 1 2 }
+
+// Pulse pitch bends and note echoes.
+@EP40 = { 0 0 0 0 0 -36 0 | 0 }
+@EP41 = { 0 0 0 0 0 12 0 | 0 }
+@EP42 = { 0 0 0 0 0 26 0 | 0 }
+@EP43 = { 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 1 0 1 0 0 -1 0 -1 0 | 0 }
+@EP44 = { 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 1 0 1 0 0 -1 0 -1 0 0 1 0 1 0 0 -1 0 -1 0 0 1 0 1 0 0 -1 0 -1 0 0 1 0 1 0 0 -1 0 -1 | 0 }
+@EP45 = { 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 1 0 1 | 0 }
+@EP46 = { 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 1 0 1 0 0 -1 0 -1 0 0 1 0 1 0 0 -1 0 -1 0 0 1 0 1 0 0 -1 0 -1 0 0 1 0 1 0 0 -1 0 -1 0 0 1 0 1 0 0 -1 0 -1 0 0 1 0 1 0 0 -1 0 -1 0 0 1 0 1 0 0 -1 0 -1 0 0 1 0 1 0 0 -1 0 -1 0 | 0 }
+@EP47 = { 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 1 0 1 0 0 -1 0 -1 0 0 1 0 1 0 0 -1 0 | 0 }
+@EP48 = { 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 1 0 1 0 0 -1 0 -1 0 0 1 0 1 0 0 -1 0 -1 0 0 1 0 1 0 | 0 }
+@EP49 = { 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 0 -1 0 1 0 1 0 1 0 1 0 -1 0 -1 0 -1 0 -1 0 1 0 1 0 1 0 1 0 -1 0 -1 0 -1 0 | 0 }
+@EN0 = { 0 0 0 0 0 0 0 0 0 0 0 0 0 5 0 | 0 }
+@EN1 = { 0 0 0 0 0 0 0 0 0 -5 0 | 0 }
+@EN2 = { 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 | 0 }
+@EN3 = { 0 0 0 0 0 0 0 0 0 -9 0 | 0 }
+@EN4 = { 0 0 0 0 0 -10 0 | 0 }
+@EN5 = { 0 0 0 0 0 1 0 | 0 }
+@EN6 = { 0 0 0 0 0 5 0 | 0 }
+@EN7 = { 0 0 0 0 0 8 0 | 0 }
+@EN8 = { 0 0 0 0 0 0 0 0 0 0 0 0 5 0 | 0 }
+@EN9 = { 0 0 0 0 0 0 0 0 -5 0 | 0 }
+@EN10 = { 0 0 0 0 0 0 0 0 0 0 0 0 1 0 | 0 }
+@EN11 = { 0 0 0 0 0 -2 0 | 0 }
+@EN12 = { 0 0 0 0 0 -3 0 | 0 }
+@EN13 = { 0 0 0 0 0 -7 0 | 0 }
+@EN14 = { 0 0 0 0 0 -8 0 | 0 }
+@EN15 = { 0 0 0 0 0 4 0 | 0 }
+@EN16 = { 0 0 0 0 0 3 0 | 0 }
+@EN17 = { 0 0 0 0 0 0 0 0 4 0 | 0 }
+@EN18 = { 0 0 0 0 0 0 0 0 0 0 -4 0 | 0 }
+@EN19 = { 0 0 0 0 0 -4 0 | 0 }
+@EN20 = { 0 0 0 0 0 -5 0 | 0 }
+@EN21 = { 0 0 0 0 0 9 0 | 0 }
+@EN22 = { 0 0 0 0 0 7 0 | 0 }
+@EN23 = { 0 0 0 0 0 -9 0 | 0 }
+@EN24 = { 0 0 0 0 0 -12 0 | 0 }
+@EN25 = { 0 0 0 0 0 0 0 0 3 0 | 0 }
+@EN26 = { 0 0 0 0 0 0 0 0 0 0 0 0 6 0 -6 0 | 0 }
+@EN27 = { 0 0 0 0 0 -6 0 | 0 }
+@EN28 = { 0 0 0 0 0 6 0 | 0 }
+@EN29 = { 0 0 0 0 0 2 0 | 0 }
+@EN30 = { 0 0 0 0 0 0 0 0 0 0 0 0 -5 0 5 0 | 0 }
+@EN31 = { 0 0 0 0 0 12 0 | 0 }
+@EN32 = { 0 0 0 0 0 -1 0 | 0 }
+
+// Noise envelopes for the short hit, snare and roll.
+
+@v30 = { 6 2 2 1 0 }
+@EP30 = { 0 1 3 0 0 0 }
+@v31 = { 5 4 3 1 0 }
+@EP31 = { 0 4 0 0 0 0 }
+@v32 = { 10 10 7 6 6 5 5 5 5 5 4 0 }
+@EP32 = { 0 1 0 0 0 1 -1 1 -1 1 -1 0 0 }
+
+// DPCM keys 0 and 1 are kick and snare. Keys 2 through 4 are three tom pitches.
+
+@DPCM0 = { "beginning_kick.dmc", 8, 0, 0 }
+@DPCM1 = { "beginning_snare.dmc", 13, 0, 0 }
+@DPCM2 = { "beginning_tom.dmc", 12, 0, 0 }
+@DPCM3 = { "beginning_tom.dmc", 13, 0, 0 }
+@DPCM4 = { "beginning_tom.dmc", 14, 0, 0 }
+
+// SM preserves pulse phase when the timer high byte is unchanged.
+// A - Pulse 1
+A @t4,28 l16 SM
+A r#51
+A @1 @v88 D2 ENOF EPOF o2 d d d d
+
+// Opening
+A @v56 o4 f8. @v68 e8 @v75 o2 d d d @v56 D0 o4 e8. @v68 d8 @v75 D2 o2 d d d
+A @v56 D0 o4 d8. @v82 d @v77 d @v82 d c+ d @v56 d#3 e#4 g#3 a+#4 e#3 g#4 a+#3 > c+#4
+A @v77 < e#3 g#4 a+#3 > c+#4 @v76 < e#3 g#4 a+#3 > c+#4 @v56 < f8. @v68 e8 @v75 D2 o2 d
+A d d @v56 D0 o4 e8. @v68 d8 @v75 D2 o2 d d d @v56 D0 o4 d8. @v82 d @v75 D2 o2 d
+A @v56 D0 o4 d g g @v75 o2 e8 @v40 a2..
+
+// Main theme
+A @v52 D1 o5 f8. e @v80 f e d @v50 < a4 @v52 a > d e f e @@0 @v60 D0 e8. EN0 < b8.
+A @v72 EN1 > e8 @v60 EN2 d+8. EN0 < a+8. @v72 EN1 > d+8 @1 @v52 D1 ENOF f8. e @v80 f e
+A d @v50 < a4 @v52 a > d e f e @@0 @v60 D0 e8. EN0 < b8. @v72 EN3 > g+8 @v83 EN4 a
+A ENOF g+ EN5 g @v47 ENOF c+4^16 @1 @v83 d EN5 c+ EN6 < a EN7 f @v80 ENOF > f e d
+A @v50 D1 < a4 @v44 D0 > c+ d c+ < a > f @@0 @v59 e8. EN8 < b8. @v71 EN9 > e8
+A @v59 EN10 d+8. EN8 < a+8. @v71 EN9 > d+8 @1 @v83 ENOF d EN5 c+ EN6 < a @v44 EN7 f
+A @v80 ENOF > f e d @v50 D1 < a4 @v83 D0 > c+ d c+ < a > f @v81 e EN11 f+
+A D1 ENOF EP40 g+ D0 EN12 EPOF a b > c d EN5 < b EN13 > a EN14 g EN15 f D1 ENOF EP41 e
+A D0 EN16 EPOF d c+ EN15 < a+ D1 ENOF EP42 a @@1 @v83 D0 EPOF d
+
+// Middle section
+A d d @v69 EN17 < a+8 @v83 ENOF a+ @v58 f8. a+8. @v70 EN18 > d8 ENOF d8 @v58 d8. < a8.
+A f8. @v83 f EN19 a ENOF f EN20 > d EN19 < a EN21 f EN22 d EN23 > d EN24 d ENOF d
+A @v69 EN25 < b8 @v83 ENOF b @v57 EN26 f8. @v83 ENOF f EN12 g+ EN27 b > d ENOF < b
+A EN28 g+ ENOF b a @@2 o2 a a @@1 o4 b @@2 o2 a a @@1 o5 c @@2 o2 a a @@1 o5 c+
+A @@2 o2 a a @@1 o5 e @@2 o2 a @@1 o5 e @@2 o2 a @@0 @v53 o5 d8. < a8. @v66 f8 @v41 d2
+A @v53 g8. a8. @v66 g8 @v53 f8. e8. @v66 d8 @v53 d8. g8. @v66 a+8 @v41 b2 @v45 > d4.
+A @v41 e d @v53 c+8. @@2 @v89 D3 o2 a a @v90 a @v75 a a @1 @v54 D1 o5 d8. f
+A @@1 @v84 D0 < d a f a @1 @v54 D1 > d8. f @@1 @v84 D0 < c a f a @1 @v54 D1 > d8. f
+A @0 @v83 D0 o3 b EN4 > a EN27 f ENOF a EN22 < a+ EN15 > f EN19 d ENOF f EN29 c EN11 g
+A EN19 e ENOF g EN4 > d f EN13 a @v71 EN9 > d8 @v83 ENOF o4 a f a > d EN12 f EN13 a
+A @v71 EN9 > d8 @v83 ENOF o4 a f a > d EN12 f EN13 a @v59 EN30 > d8. @v83 EN31 < d
+A EN21 f EN13 a @v59 EN30 > d8. @v83 EN5 c+ ENOF d EN12 e ENOF d @1 @v81 c+ EN32 d
+A ENOF c+ d c+ d c+ d c+ d c+ d c+ d c+ d @v51 EP43 c+4 d4 @v44 EP44 c+2 @v75 EPOF o2 d
+A d d d
+
+// Repeat from here
+A L
+A @1 @v56 D0 ENOF EP45 o4 f8. @v68 EPOF e8 @v75 D2 o2 d d d @v56 D0 EP45 o4 e8.
+A @v68 EPOF d8 @v75 D2 o2 d d d @v56 D0 EP45 o4 d8. @v82 EPOF d @v77 d @v82 d c+ d
+A @v56 d#3 e#4 g#3 a+#4 e#3 g#4 a+#3 > c+#4 @v77 < e#3 g#4 a+#3 > c+#4 @v76 < e#3 g#4
+A a+#3 > c+#4 @v56 EP45 < f8. @v68 EPOF e8 @v75 D2 o2 d d d @v56 D0 EP45 o4 e8.
+A @v68 EPOF d8 @v75 D2 o2 d d d @v56 D0 EP45 o4 d8. @v82 EPOF d @v75 D2 o2 d
+A @v56 D0 o4 d g g @v75 o2 e8 @v40 EP46 a2..
+
+// Main theme
+A @v52 D1 EP45 o5 f8. EPOF e @v80 f e d @v50 EP43 < a4 @v52 EPOF a > d e f e
+A @@0 @v60 D0 e8. EN0 < b8. @v72 EN1 > e8 @v60 EN2 d+8. EN0 < a+8. @v72 EN1 > d+8
+A @1 @v52 D1 ENOF EP45 f8. EPOF e @v80 f e d @v50 EP43 < a4 @v52 EPOF a > d e f e
+A @@0 @v60 D0 e8. EN0 < b8. @v72 EN3 > g+8 @v83 EN4 a ENOF g+ EN5 g
+A @v47 ENOF EP47 c+4^16 @1 @v83 EPOF d EN5 c+ EN6 < a EN7 f @v80 ENOF > f e d
+A @v50 D1 EP43 < a4 @v44 D0 EPOF > c+ d c+ < a > f @@0 @v59 e8. EN8 < b8. @v71 EN9 > e8
+A @v59 EN10 d+8. EN8 < a+8. @v71 EN9 > d+8 @1 @v83 ENOF d EN5 c+ EN6 < a @v44 EN7 f
+A @v80 ENOF > f e d @v50 D1 EP43 < a4 @v83 D0 EPOF > c+ d c+ < a > f @v81 e EN11 f+
+A D1 ENOF EP40 g+ D0 EN12 EPOF a b > c d EN5 < b EN13 > a EN14 g EN15 f D1 ENOF EP41 e
+A D0 EN16 EPOF d c+ EN15 < a+ D1 ENOF EP42 a @@1 @v83 D0 EPOF d
+
+// Middle section
+A d d @v69 EN17 < a+8 @v83 ENOF a+ @v58 f8. a+8. @v70 EN18 > d8 ENOF d8 @v58 d8. < a8.
+A f8. @v83 f EN19 a ENOF f EN20 > d EN19 < a EN21 f EN22 d EN23 > d EN24 d ENOF d
+A @v69 EN25 < b8 @v83 ENOF b @v57 EN26 f8. @v83 ENOF f EN12 g+ EN27 b > d ENOF < b
+A EN28 g+ ENOF b a @@2 o2 a a @@1 o4 b @@2 o2 a a @@1 o5 c @@2 o2 a a @@1 o5 c+
+A @@2 o2 a a @@1 o5 e @@2 o2 a @@1 o5 e @@2 o2 a @@0 @v53 EP45 o5 d8. < a8.
+A @v66 EPOF f8 @v41 EP44 d2 @v53 EP45 g8. a8. @v66 EPOF g8 @v53 EP45 f8. e8.
+A @v66 EPOF d8 @v53 EP45 d8. g8. @v66 EPOF a+8 @v41 EP44 b2 @v45 EP48 > d4. @v41 EPOF e
+A d @v53 EP45 c+8. @@2 @v89 D3 EPOF o2 a a @v90 a @v75 a a @1 @v54 D1 EP45 o5 d8.
+A EPOF f @@1 @v84 D0 < d a f a @1 @v54 D1 EP45 > d8. EPOF f @@1 @v84 D0 < c a f a
+A @1 @v54 D1 EP45 > d8. EPOF f @0 @v83 D0 o3 b EN4 > a EN27 f ENOF a EN22 < a+ EN15 > f
+A EN19 d ENOF f EN29 c EN11 g EN19 e ENOF g EN4 > d f EN13 a @v71 EN9 > d8
+A @v83 ENOF o4 a f a > d EN12 f EN13 a @v71 EN9 > d8 @v83 ENOF o4 a f a > d EN12 f
+A EN13 a @v59 EN30 > d8. @v83 EN31 < d EN21 f EN13 a @v59 EN30 > d8. @v83 EN5 c+ ENOF d
+A EN12 e ENOF d @1 @v81 c+ EN32 d ENOF c+ d c+ d c+ d c+ d c+ d c+ d c+ d @v51 EP43 c+4
+A d4 @v44 EP44 c+2 @v75 EPOF o2 d d d d
+
+// B - Pulse 2
+B @t4,28 l16 SM
+B r#51
+B @1 @v75 D0 ENOF EPOF o2 d d d d
+
+// Opening
+B @v64 o5 d8. @v46 c8. v4 < b#1 a+#1 a#1 g+#1 g#1 v1 > c#4 < b#1 a+#1 a#1 g+#1 g#1
+B @v64 > c8. @v46 < b8. v4 a+#1 a#1 g+#1 g#1 f+#1 v1 b#4 a+#1 a#1 g+#1 g#1 f+#1
+B @v65 b8. @v86 a+ @v81 a+ @v86 a+ a g a+ a > c+ e @v79 c+ e @v76 c+ e @v64 d8.
+B @v46 c8. v4 < b#1 a+#1 a#1 g+#1 g#1 v1 > c#4 < b#1 a+#1 a#1 g+#1 g#1 @v64 > c8.
+B @v46 < b8. v4 a+#1 a#1 g+#1 g#1 f+#1 v1 b#4 a+#1 a#1 g+#1 g#1 f+#1 @v65 b8. @v86 a+
+B @v81 a+ @v86 a > c+ e @0 @v84 > g EN16 e c+ EN15 < a EN29 g EN16 e c+ EN15 < a EN29 g
+B EN16 e c+ EN23 a+ EN5 a EN29 g f EN5 e
+
+// Main theme
+B @1 @v46 ENOF > f e d < a4. a > d e f e d a @v62 g+8. e8. @v74 g+8 @v62 g8. d+8.
+B @v74 g8 @v46 f e d < a4. a > d e f e d a @v62 g+8. e8. @v74 > d8 @v61 c+ d e
+B @v48 < a4^16 @v46 f e d < a4. a > d e f e d a @v62 g+8. e8. @v74 g+8 @v62 g8. d+8.
+B @v74 g8 @v46 f e d < a4. a > d e f e d a @v62 g+8. > d8. @v74 f8 @v62 c+8. e8.
+B @v74 a8 @0 @v61 < f
+
+// Middle section
+B f f @v73 d8 @v61 d < a+8. > d8. @v73 f8 g8 @v61 f8. d8. < a8. a > d < a > f d < a f
+B > f f f @v73 d8 @v61 d < g+8. g+ b > d f d < b > d c+8. d8. d+8. e8. @v73 g8 a8
+B @2 @v55 f8. d8. @v67 < a8 @v55 g+8. > e8. @v67 d8 @v43 EP49 c+2 d2 @v55 EPOF < g8.
+B a+8. @v67 > d8 @v55 f8. e8. @v67 d8 @v78 a a+ a a+ a a+ a a+ @v42 EP49 a2
+B @1 @v87 EPOF d f a @v49 > d4^16 @v87 < d f a @v49 > d4^16 @v87 < d f a @v63 > d8.
+B @v87 < d f a @v63 > d8. @v87 < e g > c e < f a > d @v49 f4^16 @v87 < f a > d
+B @v49 f4^16 @v87 < f a > d @v63 f8. @v87 < f a > d @v63 f8. @v87 e f g g+ @@0 @v85 a
+B EN32 a+ ENOF a EN32 a+ EN5 a EN32 a+ EN5 a EN32 a+ EN5 a EN32 a+ EN5 a EN32 a+ EN5 a
+B EN32 a+ EN5 a EN32 a+ @v44 ENOF a#3 a+#4 a#3 a+#4 a#3 a+#4 a#3 a+#4 a#3 a+#4 a#3 a+#4
+B a#3 a+#4 a#3 a+#4 a#3 g#4 f#3 e#4 d#3 c+#4 < a+#3 a#4 g#3 f#4 @v56 e#3 d#4 c+#3
+B < a+#4 a#3 > c+#4 @v77 c+#3 < a+#4 a#3 > c+#4 @v52 c+#3 < a+#4 a#3 > c+#4
+
+// Repeat from here
+B L
+B @@0 @v64 D0 ENOF EPOF o5 d8. @v46 c8. @0 v4 < b#1 a+#1 a#1 g+#1 g#1 v1 > c#4 < b#1
+B a+#1 a#1 g+#1 g#1 @@0 @v64 > c8. @v46 < b8. @0 v4 a+#1 a#1 g+#1 g#1 f+#1 v1 b#4 a+#1
+B a#1 g+#1 g#1 f+#1 @@0 @v65 b8. @v86 a+ @v81 a+ @v86 a+ a g a+ a > c+ e @v79 c+ e
+B @v76 c+ e @v64 d8. @v46 c8. @0 v4 < b#1 a+#1 a#1 g+#1 g#1 v1 > c#4 < b#1 a+#1 a#1
+B g+#1 g#1 @@0 @v64 > c8. @v46 < b8. @0 v4 a+#1 a#1 g+#1 g#1 f+#1 v1 b#4 a+#1 a#1 g+#1
+B g#1 f+#1 @@0 @v65 b8. @v86 a+ @v81 a+ @v86 a > c+ e @0 @v84 > g EN16 e c+ EN15 < a
+B EN29 g EN16 e c+ EN15 < a EN29 g EN16 e c+ EN23 a+ EN5 a EN29 g f EN5 e
+
+// Main theme
+B @@0 @v46 ENOF > f e d < a4. a > d e f e d a @v62 g+8. e8. @v74 g+8 @v62 g8. d+8.
+B @v74 g8 @v46 f e d < a4. a > d e f e d a @v62 g+8. e8. @v74 > d8 @v61 c+ d e
+B @v48 < a4^16 @v46 f e d < a4. a > d e f e d a @v62 g+8. e8. @v74 g+8 @v62 g8. d+8.
+B @v74 g8 @v46 f e d < a4. a > d e f e d a @v62 g+8. > d8. @v74 f8 @v62 c+8. e8.
+B @v74 a8 @0 @v61 < f
+
+// Middle section
+B f f @v73 d8 @v61 d < a+8. > d8. @v73 f8 g8 @v61 f8. d8. < a8. a > d < a > f d < a f
+B > f f f @v73 d8 @v61 d < g+8. g+ b > d f d < b > d c+8. d8. d+8. e8. @v73 g8 a8
+B @2 @v55 f8. d8. @v67 < a8 @v55 g+8. > e8. @v67 d8 @v43 EP49 c+2 d2 @v55 EPOF < g8.
+B a+8. @v67 > d8 @v55 f8. e8. @v67 d8 @v78 a a+ a a+ a a+ a a+ @v42 EP49 a2
+B @1 @v87 EPOF d f a @v49 > d4^16 @v87 < d f a @v49 > d4^16 @v87 < d f a @v63 > d8.
+B @v87 < d f a @v63 > d8. @v87 < e g > c e < f a > d @v49 f4^16 @v87 < f a > d
+B @v49 f4^16 @v87 < f a > d @v63 f8. @v87 < f a > d @v63 f8. @v87 e f g g+ @@0 @v85 a
+B EN32 a+ ENOF a EN32 a+ EN5 a EN32 a+ EN5 a EN32 a+ EN5 a EN32 a+ EN5 a EN32 a+ EN5 a
+B EN32 a+ EN5 a EN32 a+ @v44 ENOF a#3 a+#4 a#3 a+#4 a#3 a+#4 a#3 a+#4 a#3 a+#4 a#3 a+#4
+B a#3 a+#4 a#3 a+#4 a#3 g#4 f#3 e#4 d#3 c+#4 < a+#3 a#4 g#3 f#4 @v56 e#3 d#4 c+#3
+B < a+#4 a#3 > c+#4 @v77 c+#3 < a+#4 a#3 > c+#4 @v52 c+#3 < a+#4 a#3 > c+#4
+
+// C - Triangle. @q approximates the original 5-step APU gate timing.
+// PPMCK sounds this track one octave below the written notes.
+C @t4,28 l16
+C r#51
+C @q1 o3 d d d d
+
+// Opening
+C L
+C @q3 o5 a8. g8. @q1 o3 d d @q3 o5 g8. g8. @q1 o3 d d @q3 o5 g8. @q1 g o3 d o5 g f+ g g
+C o3 e o5 a o3 a d d d d @q3 o5 a8. g8. @q1 o3 d d @q3 o5 g8. g8. @q1 o3 d d @q3 o5 g8.
+C @q1 g o3 d o5 g g g @q2 o3 e8 q8 a2..
+
+// Main theme
+C @q2 d d d d @q7 > d4 @q2 < d @q1 d @q3 > d8 @q2 d d @q1 d @q2 < d @q1 e @q2 e e @q1 e
+C @q7 > e4 @q9 < d+8 > d+8 @q1 d+ @q2 d+ @q4 d+8 @q2 < d @q1 d @q2 d d @q7 > d4 @q2 < d
+C @q1 d @q2 > d @q1 d @q2 d d d < d e e e e @q7 > e4 @q2 < a a @q3 > a8 @q1 < a @q2 a
+C @q3 > a8 @q2 < d @q1 d @q2 d d @q7 > d4 @q2 < d d @q4 > d8 @q2 d d d < d e e @q1 e
+C @q2 e @q7 > e4 @q9 < d+8 > d+8 @q2 d+ d+ @q3 d+8 @q2 < d d d d @q7 > d4 @q1 < d @q2 d
+C > d @q1 d @q2 d @q1 d @q2 d < d @q1 e @q2 e e e @q7 > e4 @q2 < a a > a a < a a
+C @q3 > a8 @q2 < a+
+
+// Middle section
+C @q1 a+ a+ @q2 > a+8 @q1 < a+ @q3 > a+8 @q1 < a+ > a+ < f > f < d > d @q2 o2 a+
+C @q1 > a+ a @q2 a @q1 a @q3 > a8 @q1 < a @q3 > a8 @q1 < a a > f d a f d < a g+ g+ g+
+C @q2 > g+8 @q1 < g+ @q3 > g+8 @q1 < g+ @q2 > d @q1 f g+ @q2 b @q1 g+ @q2 f @q1 g+ a
+C < a a > a < a a > a < a a > a @q2 < a @q1 a > a @q2 < a @q1 > a @q2 < a @q6 > d4.
+C @q1 d d q8 e2 @q6 < a4. @q2 a8 q8 g+2 @q5 g4^16 @q1 g e g @q5 g+4^16 @q1 g+ e g+
+C q8 a2^16 @q1 > a#3 a#4 a a a a a a d < d > d < d > d > d o3 d > c < c > c < c > c c
+C > c o3 c > c < b < b > b < b > b > b o2 b a+ > a+ < a+ > a+ < a+ o4 c < c > c < c > d
+C < d > d < d > d > d o3 d > c < c > c < c > c c > c o3 c > c < b < b > b < b > b > b
+C o2 b a+ o4 a+ < a+ > a+ < a+ > a+ a g d @q2 < a8 a8 @q1 > a @q2 a8 < a8 a8 @q1 a
+C @q2 > a8 a8 @q3 < a4 > a4 @q1 < a @q2 > a g @q1 f @q2 e @q1 d @q2 c+ < a @q1 d d d d
+
+// D - Noise percussion
+D @t4,28 l16
+D r#52 @v30 EP30 n5 n5 n5 n5,#6
+D L
+D @v31 EP31 n13 r#1 @v30 EP30 n5 n5 @v32 EP32 n2,#12 r#1 @v31 EP31 n13 r#1
+D @v30 EP30 n5 n5,#6 @v31 EP31 n13 r#1 @v30 EP30 n5 n5 @v32 EP32 n2,#12 r#1
+D @v31 EP31 n13 r#1 @v30 EP30 n5 n5,#6 @v31 EP31 n13 r#1 @v30 EP30 n5 n5
+D @v32 EP32 n2,#12 r#1 @v31 EP31 n13 r#1 @v30 EP30 n5 n5,#6 @v31 EP31 n13 r#1
+D @v30 EP30 n5,#6 @v31 EP31 n13 n13 r#1 @v30 EP30 n5 n5 n5 n5,#6 @v31 EP31 n13 r#1
+D @v30 EP30 n5 n5 @v32 EP32 n2,#12 r#1 @v31 EP31 n13 r#1 @v30 EP30 n5 n5,#6
+D @v31 EP31 n13 r#1 @v30 EP30 n5 n5 @v32 EP32 n2,#12 r#1 @v31 EP31 n13 r#1
+D @v30 EP30 n5 n5,#6 @v31 EP31 n13 r#1 @v30 EP30 n5 n5 @v32 EP32 n2,#12 r#1
+D @v31 EP31 n13 r#1 @v30 EP30 n5 n5,#6 @v31 EP31 n13 r#1 @v30 EP30 n5,#6
+D @v31 EP31 n13,#1 @v32 EP32 n2 n2,#6 n2,#12 r#2 n2,#12 r#16 @v31 EP31 n13 n13 n13
+D n13 n13 n13 r4 n13 @v30 EP30 n5 n5 n5 r4 @v31 EP31 n13 @v30 EP30 n5 n5 n5 r4
+D @v31 EP31 n13 @v30 EP30 n5 n5 n5 r8 @v31 EP31 n13 r n13 n13 n13 @v30 EP30 n5 r4
+D @v31 EP31 n13 @v30 EP30 n5 n5 n5 r4 @v31 EP31 n13 @v30 EP30 n5 n5 r4^16
+D @v31 EP31 n13 @v30 EP30 n5 n5 n5 r @v31 EP31 n13 r8 n13 n13 n13 n13 r4 n13
+D @v30 EP30 n5 n5 n5 r8 @v31 EP31 n13 r n13 @v30 EP30 n5 n5 n5 r4 @v31 EP31 n13
+D @v30 EP30 n5 n5 n5 r8 @v31 EP31 n13 r n13 n13 n13 @v30 EP30 n5 r4 @v31 EP31 n13
+D @v30 EP30 n5 n5 n5 r4 @v31 EP31 n13 @v30 EP30 n5 n5 r4^16 @v31 EP31 n13
+D @v30 EP30 n5 n5 n5 r @v31 EP31 n13 r8 n13 n13 n13 n13 r8. n13 @v30 EP30 n5 r
+D @v31 EP31 n13 @v30 EP30 n5 n5 r @v31 EP31 n13 r8. n13 r4 n13 @v30 EP30 n5 r
+D @v31 EP31 n13 @v30 EP30 n5 n5 r @v31 EP31 n13 r8. n13 n13 r8. n13 @v30 EP30 n5 r
+D @v31 EP31 n13 @v30 EP30 n5 n5 r @v31 EP31 n13 r8. n13 r n13 r8 n13 r8 n13 r8 n13
+D r8 n13 n13 n13 n13 r4 @v30 EP30 n5 r8. @v31 EP31 n13 r8. @v30 EP30 n5 r4.. n5 r8.
+D @v31 EP31 n13 r8. @v30 EP30 n5 r4.. n5 r8. @v31 EP31 n13 r8. @v30 EP30 n5 r4.. n5
+D @v31 EP31 n13 r8 @v32 EP32 n2,#12 r#2 @v31 EP31 n13 n13 n13 n13 n13 n13 r8 n13 r8.
+D n13 r @v32 EP32 n2,#12 r#2 @v31 EP31 n13 r8. n13 r8. n13 r8. n13 r
+D @v32 EP32 n2,#12 r#2 @v31 EP31 n13 r8. n13 r8. n13 r8. n13 r @v32 EP32 n2,#12 r#2
+D @v31 EP31 n13 r8. n13 r8. n13 r8. n13 r @v32 EP32 n2,#12 r#2 @v31 EP31 n13 r n13
+D n13 n13 n13 r @v30 EP30 n5 r n5 @v31 EP31 n13 n13 @v30 EP30 n5 r n5 r n5 r
+D @v31 EP31 n13 @v30 EP30 n5 @v31 EP31 n13 @v30 EP30 n5 r n5 r n5 @v31 EP31 n13 n13
+D @v30 EP30 n5 r n5 r#50 n5 n5 n5 n5,#6
+
+// E - DPCM percussion
+E @t4,28 l16
+E r#2 n4,#3 n4,#4 n4 n4 n3 n3 n2 n2 n0 n0 n0 n0
+E L
+E n1 n0 n0 n0,8 n1 n0 n0 n1 n0 n0 n0,8 n1 n0 n0 n1 n0 n0 n0,8 n1 n0 n0 n1 n0 n1 n1
+E n0 n0 n0 n0 n1 n0 n0 n0,8 n1 n0 n0 n1 n0 n0 n0,8 n1 n0 n0 n1 n0 n0 n0,8 n1 n0 n0
+E n1 n0 n1 n1,#35 n0,#5 n0,#5 n0,#4 n1 n1 n1 n1 n1 n1 n0,8 n0 n0 n1,4 n0,8 n0,8 n1,4
+E n0,8 n0 n0 n1,4 n0,8 n1,8 n1 n1 n1,8 n0,8 n0 n0 n1,4 n0,8 n0,8 n1,8. n0 n0,8 n0 n0
+E n1,4 n0 n1 n0 n0 n1 n1 n1 n1 n0,8 n0 n0 n1,4 n0,8 n1,8 n1,4 n0,8 n0 n0 n1,4 n0,8
+E n1,8 n1 n1 n1,8 n0,8 n0 n0 n1,4 n0,8 n0,8 n1,8. n0 n0,8 n0 n0 n1,4 n0 n1 n0 n0 n1
+E n1 n1 n1 n0 n0 n0 n1,8 n0 n1,8. n0 n1,8 n0 n0 n1,8 n0 n0 n0 n1,8 n0 n1,8. n0 n1,8
+E n0 n0 n1 n1 n0 n0 n0 n1,8 n0 n1,8. n0 n1,8 n0 n0 n1 n0 n1 n0 n0 n1 n0 n0 n1 n0 n0
+E n1 n0 n0 n1 n1 n1 n1 n0,8. n0,8. n0,8 n1,2 n0,8. n0,8. n0,8 n1,2 n0,8. n0,8. n0,8
+E n1,2 n0,8. n0,8 n1 n0 n0,8 n1,#3 n1,#4 n1 n1 n1 n1 n1 n1 n0,8 n1,8 n0,8 n1 n0,8 n0
+E n1 n0 n0,8 n1,8 n0,8 n1,8 n0,8 n1 n0,8 n0 n1 n0 n0,8 n1,8 n0,8 n1,8 n0,8 n1 n0,8
+E n0 n1 n0 n0,8 n1,8 n0,8 n1,8 n0,8 n1 n0,8 n0 n1 n0 n1 n1 n1 n1 n0,8 n0,8 n1 n1,8
+E n0,8 n0,8 n0 n1,8 n1,8 n0,8 n0,8 n1 n1,8 n0,8 n4,#3 n4,#4 n4 n4 n3 n3 n2 n2 n0 n0
+E n0 n0

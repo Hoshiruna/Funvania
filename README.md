@@ -20,7 +20,7 @@
   - Assembler [asar](https://github.com/RPGHacker/asar) (assembler for old patches [sdASM](https://github.com/SpiderDave/SpiderDaveAsm))
   - Screen Editing [NEXXT](https://frankengraphics.itch.io/nexxt)
   - IPS patch creation [floatIPS](https://github.com/bates64/flips)
-  - Music compilation [ppmck](https://github.com/munshkr/ppmck)  
+  - Music compilation NESASM & [ppmck](https://github.com/munshkr/ppmck) 
   - MML visualization [mml watch GUI](https://github.com/eseakisakura/mml_watch_gui)
    
 ### Many thanks to all shared tools and work. Tell me if I forget someone!

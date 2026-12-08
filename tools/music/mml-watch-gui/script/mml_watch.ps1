@@ -11,7 +11,7 @@ $xml_watch= @'
 		<nsd value=""/>
 		<pmd value=""/>
 		<compiler value= "..\..\ppmck\bin\ppmckc.exe"/>
-		<player value= ""/>
+		<player value= "..\nsfplay\nsfplay.exe"/>
 		<dmcdir value= ""/>
 		<editor value= ""/>
 		<dos value= ""/>
@@ -19,7 +19,7 @@ $xml_watch= @'
 	<opt>
 		<option value= "10000 00000, 01200 11000, 01000 00000"/>
 		<radio_bin value= "mck"/>
-		<chk_pass value= "False"/>
+		<chk_pass value= "True"/>
 		<chk_dos value= "Checked"/>
 		<chk_stop value= "UnChecked"/>
 		<chk_auto value= "True"/>
@@ -792,7 +792,10 @@ function Watch_Drop([string[]] $arg_path){
 		$script:chk_mml= Play_setpath
 
 		if($chk_mml){
-
+			if($opt["play_open"] -eq "True"){
+				Watch_Start
+				return
+			}
 			Toggle_sw "true"
 		}
 		Toggle_label
@@ -2785,6 +2788,9 @@ $wait.Add_Changed({	# event func入れ子は一段が理想..
 	$mml= @{}; $play= @{}; $edit=@{}; $dos= @{};
 
 	Wthxml_read $script:wth_xml.table.val $script:wth_xml.table.opt
+	if(-not $val["player"] -and $opt["radio_bin"] -ne "pmd"){
+		$val["player"]= ([xml]$xml_watch).table.val.player.value
+	}
 
 	[string[]]$comlin= Comline $opt["option"]
 

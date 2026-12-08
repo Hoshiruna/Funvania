@@ -3,5 +3,11 @@ Copyright (C) 04coreworks. See LICENSE for Apache License 2.0.
 https://github.com/eseakisakura/mml_watch_gui/tree/v5.3.2
 
 Funvania ships the application scripts, launchers, resources, and manuals.
-The defaults in script/setting.ps1 and script/mml_watch.ps1 were modified to
-select Funvania's bundled ppmck and start with automatic playback turned off.
+The project defaults select the bundled ppmck compiler and NSFPlay player.
+
+NSFPlay 2.6
+https://github.com/bbbradsmith/nsfplay/releases/tag/2.6
+
+The nsfplay/ directory contains the Windows release files from nsfplay26.zip.
+See nsfplay/SOURCE-NOTICE.txt for the upstream distribution notice and
+nsfplay/emu2413-LICENSE.txt for the emu2413 license.

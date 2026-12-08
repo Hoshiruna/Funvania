@@ -143,6 +143,10 @@ ram_reset		.ds	3		;
 DMC_IRQ:
 ram_irq			.ds	3		;
 
+; Indexed by channel_selx2 for the two internal pulses.
+pulse_smooth		.ds	4
+pulse_timer_high	.ds	4
+
 ;effect_flag: DLLLadpv
 ;+------ detune flag
 ;l+----- software LFOスピード可変フラグ（予約）
@@ -223,6 +227,9 @@ sound_init:
 	lda	#$08
 	sta	$4001		;矩形波o2a以下対策
 	sta	$4005
+	lda	#$ff			; Force the first pulse high-timer write.
+	sta	pulse_timer_high
+	sta	pulse_timer_high+2
 
 	.if (DPCM_BANKSWITCH)
 	ldx	#$4C		; X = "JMP Absolute"
@@ -965,7 +972,7 @@ sound_lfo:
 	lda	sound_freq_high,x
 	cmp	temporary
 	beq	end4
-	sta	$4003,y
+	jsr	sound_timer_write_high
 end4:
 	rts				;ここまで
 ;-------------------------------------------------------------------------------
@@ -1076,7 +1083,7 @@ pitch_write:
 	lda	sound_freq_high,x
 	cmp	temporary
 	beq	end3
-	sta	$4003,y
+	jsr	sound_timer_write_high
 end3:
 	jsr	pitch_enverope_address
 	rts
@@ -1127,7 +1134,7 @@ ARPEGGIO_RETRIG = 0			; 1だとsound_freq_highが変化しなくても書き込�
 	cmp	temporary2
 	beq	.end
 	.endif
-	sta	$4003,y
+	jsr	sound_timer_write_high
 .end:
 	jsr	arpeggio_address
 	rts

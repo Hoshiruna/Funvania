@@ -1,2 +1,3 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+/tools/music/mml-watch-gui/*Watch.cmd text eol=crlf

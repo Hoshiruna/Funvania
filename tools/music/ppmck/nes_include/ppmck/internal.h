@@ -128,8 +128,25 @@ sound_data_write:
 
 	lda	sound_freq_low,x	;Low Write
 	sta	$4002,y
-	lda	sound_freq_high,x	;High Write
+	lda	sound_freq_high,x
+; Skip redundant pulse high-timer writes when SM is enabled.
+sound_timer_write_high:
+	cpy	#$08
+	bcs	.write
+	pha
+	lda	pulse_smooth,x
+	beq	.retrigger
+	pla
+	cmp	pulse_timer_high,x
+	beq	.done
+	jmp	.remember
+.retrigger:
+	pla
+.remember:
+	sta	pulse_timer_high,x
+.write:
 	sta	$4003,y
+.done:
 	rts
 
 ;-------------------------------------------------------------------------------
@@ -331,10 +348,25 @@ y_command_set:
 ;ウェイト設定
 wait_set:
 	cmp	#$f4
-	bne	oto_set
+	bne	smooth_set
 	jsr	wait_sub
 	rts
-;----------
+
+; Handle PPMCK compiler command $E8 (SM and SMOF) for the internal pulses.
+smooth_set:
+	cmp	#$e8
+	bne	oto_set
+	jsr	sound_data_address
+	ldy	<channel_sel
+	cpy	#$02
+	bcs	.next
+	lda	[sound_add_low,x]
+	sta	pulse_smooth,x
+.next:
+	jsr	sound_data_address
+	jmp	sound_data_read
+
+
 oto_set:
 	sta	sound_sel,x		;処理はまた後で
 

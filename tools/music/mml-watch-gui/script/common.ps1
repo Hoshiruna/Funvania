@@ -222,6 +222,23 @@ function Icon_read([string]$tt){
  
 # mkxxx.ps1 ------ 
  
+function Set-NsfNtscPeriod([string]$mmlPath, [string]$nsfPath) {
+    $source = [System.IO.File]::ReadAllText($mmlPath)
+    $periodMatch = [regex]::Match($source, '(?m)^\s*//\s*@nsf-ntsc-us\s+(\d+)\s*$')
+    if (-not $periodMatch.Success) { return }
+
+    [uint16]$period = $periodMatch.Groups[1].Value
+    if ($period -eq 0) { throw 'The NSF NTSC period must be positive.' }
+
+    $nsf = [System.IO.File]::ReadAllBytes($nsfPath)
+    if ($nsf.Length -lt 128 -or [System.Text.Encoding]::ASCII.GetString($nsf, 0, 5) -ne "NESM$([char]0x1A)") {
+        throw 'The compiler output has an invalid NSF header.'
+    }
+    $nsf[0x6E] = [byte]($period -band 0xFF)
+    $nsf[0x6F] = [byte]($period -shr 8)
+    [System.IO.File]::WriteAllBytes($nsfPath, $nsf)
+}
+
 function Mkmck([string[]]$arg){ # mkmck.ps1 
 
  # $arg // mml,bin,dmc,cmdline
@@ -266,6 +283,9 @@ function Mkmck([string[]]$arg){ # mkmck.ps1
 
 	[string[]]$brr= Split_path $mml
 	[string]$dpn= Join-Path $brr[1] $brr[2]
+	if ([string]::IsNullOrWhiteSpace($dmc)) {
+		$Env:DMC_INCLUDE = $brr[1]
+	}
 
 	pushd $arr[1] # binのカレント
 
@@ -278,6 +298,9 @@ function Mkmck([string[]]$arg){ # mkmck.ps1
 	# esc["`""] で空白パス対応 -> ['"']
 
 	$out[1]= & $exe_ppmckc $cmdline ($dpn+ '.mml') | Out-String
+	if ($LASTEXITCODE -ne 0) {
+		throw "ppmckc exited with code $LASTEXITCODE"
+	}
 	# ->$dpn.h
 	Write-Host $out[1]
 
@@ -322,6 +345,7 @@ function Mkmck([string[]]$arg){ # mkmck.ps1
 				Write-Host ("`r`n"+ $out[0])
 
 			}else{
+				Set-NsfNtscPeriod ($dpn+ '.mml') (Join-Path $arr[1] 'ppmck.nes')
 				move -force -literalpath .\ppmck.nes -destination ($dpn+ '.nsf')
 				#再生時ファイルロックあらばエラーとなる注意
 
@@ -526,6 +550,19 @@ function Player_open([int]$num,[string]$plyer,[string]$path){
 	[string]$ss= Eor_open $plyer "Player"
 
 	if($ss -eq ""){
+		# NSFPlay loads its plugins from the working directory.
+		if(($num -in 0, 2) -and [IO.Path]::GetFileName($plyer) -eq 'nsfplay.exe'){
+			$exe= Get-Item -LiteralPath $plyer
+			$launch= @{
+				FilePath = $exe.FullName
+				WorkingDirectory = $exe.DirectoryName
+			}
+			if($num -eq 2){
+				$launch.ArgumentList= '"' + (Convert-Path -LiteralPath $path) + '"'
+			}
+			Start-Process @launch
+			return $ss
+		}
 
 		switch($num){
 		0{
