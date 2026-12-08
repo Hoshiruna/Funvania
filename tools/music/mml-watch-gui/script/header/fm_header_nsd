@@ -1,0 +1,13 @@
+﻿#Code "nsd_vrc7.bin" 
+#timebase 24 //l4
+#wait 1
+
+BGM(0){ t150
+TR6,7,8,9 %oct_param% @0 @V100 Q4 l8 v15
+
+// replace parameter
+%mml_param%
+ }
+
+%fm_param%
+

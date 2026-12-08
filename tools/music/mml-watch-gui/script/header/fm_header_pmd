@@ -1,0 +1,10 @@
+﻿#LoopDefault 2 
+
+ABCD C192 t150
+ABCD %oct_param% q6 v16 l8 @1
+
+; replace parameter
+%mml_param%
+
+%fm_param%
+

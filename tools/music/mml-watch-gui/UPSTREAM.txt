@@ -1,0 +1,7 @@
+MML Watch GUI v5.3.2
+Copyright (C) 04coreworks. See LICENSE for Apache License 2.0.
+https://github.com/eseakisakura/mml_watch_gui/tree/v5.3.2
+
+Funvania ships the application scripts, launchers, resources, and manuals.
+The defaults in script/setting.ps1 and script/mml_watch.ps1 were modified to
+select Funvania's bundled ppmck and start with automatic playback turned off.

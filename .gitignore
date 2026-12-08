@@ -6,6 +6,10 @@
 *.smc
 *.srm
 *.bst
-*.nes
 *.csv
 *.lnk
+
+# Music tool settings and compiler output
+/tools/music/mml-watch-gui/script/*.xml
+/tools/music/ppmck/bin/define.inc
+/tools/music/ppmck/bin/effect.h

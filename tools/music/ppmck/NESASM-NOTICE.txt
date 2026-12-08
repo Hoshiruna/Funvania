@@ -1,0 +1,19 @@
+/*
+ *  MagicKit assembler
+ *  ----
+ *  This program was originaly a 6502 assembler written by J. H. Van Ornum,
+ *  it has been modified and enhanced to support the PC Engine and NES consoles.
+ *
+ *  This program is freeware. You are free to distribute, use and modifiy it
+ *  as you wish.
+ *
+ *  Enjoy!
+ *  ----
+ *  Original 6502 version by:
+ *    J. H. Van Ornum
+ *
+ *  PC-Engine version by:
+ *    David Michel
+ *    Dave Shadoff
+ *
+ *  NES version by:

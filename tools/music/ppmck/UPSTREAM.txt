@@ -1,0 +1,10 @@
+ppmck v0.10, commit db7d23db2db13200f81f241c022aab50fea33631
+https://github.com/munshkr/ppmck/tree/db7d23db2db13200f81f241c022aab50fea33631
+
+The distribution documentation is in doc/, ppmck-ja.txt, ppmck.txt and
+pp-readme.txt. The NESASM distribution notice is in NESASM-NOTICE.txt.
+
+The two Windows x64 executables were built from the corresponding src/ppmckc
+and src/nesasm directories with MinGW-w64 GCC (UCRT), using the C sources in
+each directory and the flags -std=gnu89 -O2 -fcommon -static -s.
+bin/ppmck.asm is a copy of nes_include/ppmck.asm for MML Watch GUI.
