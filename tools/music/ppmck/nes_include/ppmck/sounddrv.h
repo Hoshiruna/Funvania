@@ -3,6 +3,14 @@
 ;4+1+1+6+3+8+3+3=29ch
 MAX_CH		=	29
 CH_COUNT	=	PTR_TRACK_END
+; Reserved at the bottom of the stack page for CV3 MML y commands.
+cv3_skip_interval	=	$0105
+cv3_skip_phase		=	$0106
+cv3_triangle_linear	=	$0107
+cv3_triangle_hold	=	$0108
+cv3_triangle_remaining	=	$0109
+cv3_triangle_counter	=	$010A
+cv3_echo_raw_timer	=	$010B
 	.if	CH_COUNT > MAX_CH
 	.fail	"memory out of range"
 	.endif
@@ -207,6 +215,11 @@ sound_init:
 	pha
 	.endif
 	lda	#$00
+	sta	cv3_skip_interval
+	sta	cv3_skip_phase
+	sta	cv3_triangle_hold
+	sta	cv3_triangle_remaining
+	sta	cv3_echo_raw_timer
 	ldx	#$00
 .memclear
 	sta	$0000,x
@@ -230,6 +243,7 @@ sound_init:
 	lda	#$ff			; Force the first pulse high-timer write.
 	sta	pulse_timer_high
 	sta	pulse_timer_high+2
+	sta	cv3_triangle_linear	; Use stock triangle handling until a CV3 gate is set.
 
 	.if (DPCM_BANKSWITCH)
 	ldx	#$4C		; X = "JMP Absolute"
@@ -365,6 +379,17 @@ sound_driver_start:
 	dec	initial_wait
 	rts
 .gogo
+	; Match CV3's skipped update while the APU continues to run.
+	lda	cv3_skip_interval
+	beq	.update_tracks
+	inc	cv3_skip_phase
+	lda	cv3_skip_phase
+	cmp	cv3_skip_interval
+	bcc	.update_tracks
+	lda	#$00
+	sta	cv3_skip_phase
+	rts
+.update_tracks
 
 	lda	#$00
 	sta	<channel_sel
@@ -1123,8 +1148,20 @@ ARPEGGIO_RETRIG = 0			; 1だとsound_freq_highが変化しなくても書き込�
 	.endif
 	jsr	note_enve_sub
 	bcs	.end			; 0なので書かなくてよし
+	lda	cv3_echo_raw_timer
+	beq	.detuned
+	; CV3's pitch echo recalls a timer before detune was applied.
+	lda	effect_flag,x
+	pha
+	and	#$7f
+	sta	effect_flag,x
 	jsr	frequency_set
-;.note_freq_write:
+	pla
+	sta	effect_flag,x
+	jmp	.note_freq_write
+.detuned:
+	jsr	frequency_set
+.note_freq_write:
 	ldx	<channel_selx2
 	lda	sound_freq_low,x
 	ldy	<channel_selx4

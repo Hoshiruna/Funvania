@@ -1,0 +1,72 @@
+#TITLE All Clear
+#COMPOSER Konami
+#MAKER Konami
+#AUTO-BANKSWITCH 0
+// @nsf-ntsc-us 16639
+
+// Castlevania III sound $64, converted from all_clear.asm.
+// Note timing and control flow come from the original bytecode.
+// Pulse volume envelopes are rebuilt from the ROM and restart on each note.
+
+@v0 = { 4 3 3 3 3 3 3 3 3 3 3 2 }
+@v1 = { 4 3 3 3 3 3 2 }
+@v2 = { 3 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1 }
+@v3 = { 3 2 2 2 2 1 }
+@v4 = { 8 5 5 4 4 4 4 4 4 4 4 4 3 }
+@v5 = { 7 6 5 4 3 }
+@v6 = { 7 6 5 4 3 3 3 2 }
+@v7 = { 7 6 5 4 3 3 3 3 2 }
+@v8 = { 1 }
+@v9 = { 9 8 7 6 5 4 }
+@v10 = { 9 8 7 6 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 4 3 2 }
+@v11 = { 8 7 6 5 }
+@v12 = { 9 9 9 8 8 5 5 5 5 5 5 5 4 }
+@v13 = { 9 9 9 8 8 5 }
+@v14 = { 2 2 2 1 }
+@v15 = { 6 2 2 1 0 }
+@v16 = { 10 10 7 6 6 5 5 5 5 5 4 0 }
+@EP0 = { 0 0 0 1 0 0 -1 0 0 -1 0 0 1 | 0 }
+@EP1 = { 0 0 0 1 0 0 -1 | 0 }
+@EP2 = { 0 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 | 0 }
+@EP3 = { 0 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 | 0 }
+@EP4 = { 0 0 0 1 | 0 }
+@EP5 = { 0 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 | 0 }
+@EP6 = { 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 0 0 -1 0 0 1 0 0 1 0 0 -1 | 0 }
+@EP7 = { 0 1 3 0 | 0 }
+@EP8 = { 0 1 0 0 0 1 -1 1 -1 1 -1 | 0 }
+
+@DPCM0 = { "bass_drum.dmc", 8, 0, 0 }
+
+// A - pulse 1
+A @t4,28 y16407,192 y267,1 SM D1 @1 @v0 EP0 o4 e#14 @v1 EP1 a#7 @v1 o5 c#7 @v1 e#7 @v1 o4 g#7 @v1 b#7 @v1 o5
+A d#7 @v1 g#7 @v1 f#7 @v1 e#7 @v1 d#7 @v1 c#7 @v1 e#7 @v1 d#7 @v1 c#7 @v1 o4 b#7 D0 @v2 EP2 a#35 @v3 EP1 b#7
+A @v3 o5 c#7 @v4 EP0 o4 g+#14 @v4 a#14 @v4 a+#14 @v4 b#14 @v5 EP1 o5 e#7 @v5 o4 a#7 @v5 o5 c#7 @v5 e#7 @v5
+A f#7 @v5 o4 a#7 @v5 o5 d#7 @v5 f#7 @v5 e#7 @v5 o4 a#7 @v5 o5 c#7 @v5 e#7 /* CV3 speed 8 */ @v6 d#8 @v6 o4
+A f#8 @v6 a+#8 @v6 o5 d#8 /* CV3 speed 9 */ @v7 o5 c+#9 @v7 o4 b#9 @v5 EP3 o5 c+#117 /* CV3 speed 1 */ @v8
+A EP4 c+#6
+
+// B - pulse 2
+B @t4,28 SM @1 @v9 EP1 o4 e#7 @v9 a#7 @v9 o5 c#7 @v9 e#7 @v9 o4 g#7 @v9 b#7 @v9 o5 d#7 @v9 g#7 @v9 f#7 @v9
+B e#7 @v9 d#7 @v9 c#7 @v9 e#7 @v9 d#7 @v9 c#7 @v9 o4 b#7 @v10 EP5 o4 a#35 @v11 EP1 o4 b#7 @v11 o5 c#7 @v11
+B d#7 @v12 EPOF e#14 @v12 f+#14 @v12 g#14 @v12 g+#14 /* CV3 speed 18 */ @v13 EP6 a#252 /* CV3 speed 1 */
+B @v14 EPOF a#6
+
+// C - triangle
+C @t4,28 y263,20 y264,0 o3 a#7 o4 a#7 o3 a#7 o4 a#7 o3 b#7 o4 b#7 o3 b#7 o4 b#7 c#7 o5 c#7 o4 c#7 o5 c#7 o4
+C d#7 o5 d#7 o4 d#7 o5 d#7 o4 e#7 o5 e#7 o4 e#7 o5 e#7 o4 e#7 o5 e#7 o4 e#7 o5 e#7 o3 e#7 o4 e#7 o3 e#7 o4
+C e#7 o3 e#7 o4 e#7 o3 e#7 o4 e#7 o3 a#7 o4 a#7 o3 a#7 o4 a#7 o3 d#7 o4 d#7 o3 d#7 o4 d#7 o3 f#7 o4 f#7 o3
+C f#7 o4 f#7 y263,144 o3 a+#8 o4 a+#8 o3 a+#8 o4 a+#8 y263,18 o3 a#8 a#8 y263,144 o3 a#120 a#2
+
+// D - noise percussion
+D @t4,28 w#1 @v15 EP7 n5,#13 @v15 EP7 n5,#7 @v15 EP7 n5,#7 w#1 @v15 EP7 n5,#13 @v15 EP7 n5,#7 @v15 EP7 n5,#7
+D w#1 @v15 EP7 n5,#13 @v15 EP7 n5,#7 @v15 EP7 n5,#7 w#1 @v15 EP7 n5,#13 @v15 EP7 n5,#7 @v15 EP7 n5,#7 w#1
+D @v15 EP7 n5,#13 @v15 EP7 n5,#7 @v15 EP7 n5,#7 w#1 @v15 EP7 n5,#13 @v15 EP7 n5,#7 @v15 EP7 n5,#7 w#1 @v16
+D EP8 n2,#6 w#7 w#1 @v16 EP8 n2,#6 w#7 w#1 @v16 EP8 n2,#6 w#7 w#1 @v16 EP8 n2,#6 w#7 w#1 @v16 EP8 n2,#13
+D @v15 EP7 n5,#7 @v15 EP7 n5,#7 w#1 @v16 EP8 n2,#13 @v15 EP7 n5,#7 @v15 EP7 n5,#7 w#1 @v16 EP8 n2,#13 @v15
+D EP7 n5,#7 @v15 EP7 n5,#7 w#1 @v16 EP8 n2,#13 @v15 EP7 n5,#9 @v15 EP7 n5,#9 w#1 @v16 EP8 n2,#7 w#1 @v16 EP8
+D n2,#7 w#1 @v16 EP8 n2,#7
+
+// E - DPCM percussion
+E @t4,28 n0,#1 w#13 w#7 w#7 n0,#1 w#13 w#7 w#7 n0,#1 w#13 w#7 w#7 n0,#1 w#13 w#7 w#7 n0,#1 w#13 w#7 w#7
+E n0,#1 w#13 w#7 w#7 n0,#1 w#6 w#7 n0,#1 w#6 w#7 n0,#1 w#6 w#7 n0,#1 w#6 w#7 n0,#1 w#13 w#7 w#7 n0,#1 w#13
+E w#7 w#7 n0,#1 w#13 w#7 w#7 n0,#1 w#13 w#9 w#9 n0,#1 w#7 n0,#1 w#7 n0,#1 w#7

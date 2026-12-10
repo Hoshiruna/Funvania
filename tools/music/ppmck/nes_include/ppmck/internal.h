@@ -5,6 +5,22 @@ sound_internal:
 	ldx	<channel_selx2
 	dec	sound_counter,x		;カウンタいっこ減らし
 	beq	.sound_read_go		;ゼロならサウンド読み込み
+	cpx	#$04
+	bne	.effects
+	lda	cv3_triangle_remaining
+	beq	.effects
+	dec	cv3_triangle_remaining
+	bne	.effects
+	lda	cv3_triangle_counter
+	sec
+	sbc	#$40
+	sta	$4008
+	sta	cv3_triangle_counter
+	cmp	#$40
+	bcc	.effects
+	lda	cv3_triangle_hold
+	sta	cv3_triangle_remaining
+.effects
 	jsr	do_effect		;ゼロ以外ならエフェクトして
 	rts				;おわり
 .sound_read_go
@@ -121,6 +137,12 @@ noise_frequency_get:
 sound_data_write:
 	ldx	<channel_selx2
 	ldy	<channel_selx4
+	cpy	#$08
+	bne	.stock_gate
+	lda	cv3_triangle_linear
+	cmp	#$ff
+	bne	cv3_triangle_key_on
+.stock_gate
 
 	lda	register_low,x		;音量保持
 	ora	register_high,x
@@ -147,6 +169,18 @@ sound_timer_write_high:
 .write:
 	sta	$4003,y
 .done:
+	rts
+
+cv3_triangle_key_on:
+	sta	$4008
+	sta	cv3_triangle_counter
+	lda	cv3_triangle_hold
+	sta	cv3_triangle_remaining
+	lda	sound_freq_high,x
+	ora	#$08			; Match CV3's triangle length counter load.
+	sta	$400b
+	lda	sound_freq_low,x
+	sta	$400a
 	rts
 
 ;-------------------------------------------------------------------------------
@@ -285,6 +319,7 @@ rest_set:
 tri:
 	lda	#$00
 	sta	$4000,y
+	sta	cv3_triangle_remaining
 	jsr	sound_data_address
 	rts
 ;----------

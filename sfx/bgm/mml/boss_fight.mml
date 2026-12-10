@@ -1,0 +1,251 @@
+#TITLE Boss Fight
+#COMPOSER Konami
+#MAKER Konami
+#AUTO-BANKSWITCH 0
+// @nsf-ntsc-us 16639
+
+// Castlevania III sound $5F, converted from boss_fight.asm.
+// Note timing and control flow come from the original bytecode.
+// Pulse volume envelopes are rebuilt from the ROM and restart on each note.
+
+@v0 = { 6 5 }
+@v1 = { 3 }
+@v2 = { 1 }
+@v3 = { 2 }
+@v4 = { 7 6 5 4 3 2 1 1 0 6 4 3 2 1 1 1 0 4 3 1 }
+@v5 = { 7 6 5 4 2 }
+@v6 = { 7 6 5 4 3 2 }
+@v7 = { 7 6 5 }
+@v8 = { 4 }
+@v9 = { 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 4 3 3 3 3 3 2 2 2 2 2 1 }
+@v10 = { 7 6 5 5 5 5 5 5 5 5 4 }
+@v11 = { 10 10 7 6 6 5 5 5 5 5 4 0 }
+@v12 = { 6 2 2 1 0 }
+@v13 = { 14 8 3 3 2 1 1 1 0 }
+@0 = { 0 1 }
+@1 = { 2 1 }
+@EP0 = { 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2 -2 -2 2 2 2 2 2 2 -2 -2 -2 -2 -2 -2 2 2 2 2 2 2 -2 -2 -2 -2 -2 -2 2 2 2 2 2 2 -2 -2 | 0 }
+@EP1 = { 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2 -2 -2 2 2 2 2 2 2 -2 -2 -2 -2 -2 -2 2 2 2 2 2 2 -2 -2 -2 -2 -2 -2 2 2 2 2 | 0 }
+@EP2 = { 0 0 0 0 0 0 0 0 0 0 -2 -2 -2 2 2 2 2 2 2 -2 -2 -2 -2 -2 -2 2 2 2 2 2 2 -2 -2 -2 -2 -2 -2 2 2 2 2 2 | 0 }
+@EP3 = { 0 0 0 0 0 0 0 0 0 0 -2 -2 -2 2 2 2 2 2 2 -2 -2 -2 -2 -2 -2 2 2 2 2 2 2 -2 -2 -2 -2 -2 | 0 }
+@EP4 = { 0 0 0 0 -72 | 0 }
+@EP5 = { 0 0 0 0 -112 | 0 }
+@EP6 = { 0 0 0 0 -94 | 0 }
+@EP7 = { 0 0 0 0 -79 | 0 }
+@EP8 = { 0 0 0 0 -66 | 0 }
+@EP9 = { 0 0 0 0 -56 | 0 }
+@EP10 = { 0 0 0 0 -47 | 0 }
+@EP11 = { 0 0 0 0 -39 | 0 }
+@EP12 = { 0 0 0 0 -33 | 0 }
+@EP13 = { 0 0 0 0 -28 | 0 }
+@EP14 = { 0 0 0 0 -24 | 0 }
+@EP15 = { 0 0 0 0 24 | 0 }
+@EP16 = { 0 0 0 0 28 | 0 }
+@EP17 = { 0 0 0 0 33 | 0 }
+@EP18 = { 0 0 0 0 39 | 0 }
+@EP19 = { 0 0 0 0 47 | 0 }
+@EP20 = { 0 0 0 0 56 | 0 }
+@EP21 = { 0 0 0 0 66 | 0 }
+@EP22 = { 0 0 0 0 79 | 0 }
+@EP23 = { 0 0 0 0 94 | 0 }
+@EP24 = { 0 0 0 0 112 | 0 }
+@EP25 = { 0 0 0 0 107 | 0 }
+@EP26 = { 0 0 0 0 -22 | 0 }
+@EP27 = { 0 0 0 0 -125 | 0 }
+@EP28 = { 0 0 0 0 -105 | 0 }
+@EP29 = { 0 0 0 0 -89 | 0 }
+@EP30 = { 0 0 0 0 -75 | 0 }
+@EP31 = { 0 0 0 0 -62 | 0 }
+@EP32 = { 0 0 0 0 -52 | 0 }
+@EP33 = { 0 0 0 0 -45 | 0 }
+@EP34 = { 0 0 0 0 -38 | 0 }
+@EP35 = { 0 0 0 0 -31 | 0 }
+@EP36 = { 0 0 0 0 -26 | 0 }
+@EP37 = { 0 0 0 0 22 | 0 }
+@EP38 = { 0 0 0 0 26 | 0 }
+@EP39 = { 0 0 0 0 31 | 0 }
+@EP40 = { 0 0 0 0 38 | 0 }
+@EP41 = { 0 0 0 0 45 | 0 }
+@EP42 = { 0 0 0 0 52 | 0 }
+@EP43 = { 0 0 0 0 62 | 0 }
+@EP44 = { 0 0 0 0 75 | 0 }
+@EP45 = { 0 0 0 0 89 | 0 }
+@EP46 = { 0 0 0 0 105 | 0 }
+@EP47 = { 0 0 0 0 -19 | 0 }
+@EP48 = { 0 0 0 0 -16 | 0 }
+@EP49 = { 0 0 0 0 16 | 0 }
+@EP50 = { 0 0 0 0 19 | 0 }
+@EP51 = { 0 0 0 0 21 | 0 }
+@EP52 = { 0 0 0 0 -73 | 0 }
+@EP53 = { 0 0 0 0 -27 | 0 }
+@EP54 = { 0 0 0 0 14 | 0 }
+@EP55 = { 0 0 0 0 42 | 0 }
+@EP56 = { 0 0 0 0 49 | 0 }
+@EP57 = { 0 0 0 0 59 | 0 }
+@EP58 = { 0 0 0 0 71 | 0 }
+@EP59 = { 0 0 0 0 84 | 0 }
+@EP60 = { 0 0 0 0 -84 | 0 }
+@EP61 = { 0 0 0 0 -71 | 0 }
+@EP62 = { 0 0 0 0 -59 | 0 }
+@EP63 = { 0 0 0 0 -49 | 0 }
+@EP64 = { 0 0 0 0 -42 | 0 }
+@EP65 = { 0 0 0 0 -69 | 0 }
+@EP66 = { 0 0 0 0 -58 | 0 }
+@EP67 = { 0 0 0 0 36 | 0 }
+@EP68 = { 0 0 0 0 29 | 0 }
+@EP69 = { 0 0 0 0 -82 | 0 }
+@EP70 = { 0 0 0 0 -98 | 0 }
+@EP71 = { 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2 -2 -2 2 2 2 2 2 2 -2 -2 -2 -2 -2 -2 2 2 2 2 2 2 -2 -2 | 0 }
+@EP72 = { 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2 -2 -2 2 2 2 2 2 2 -2 -2 -2 -2 -2 -2 2 2 | 0 }
+@EP73 = { 0 0 0 0 0 7 | 0 }
+@EP74 = { 0 0 0 0 0 15 | 0 }
+@EP75 = { 0 0 0 0 0 17 | 0 }
+@EP76 = { 0 0 0 0 0 -17 | 0 }
+@EP77 = { 0 0 0 0 0 -15 | 0 }
+@EP78 = { 0 0 0 0 0 18 | 0 }
+@EP79 = { 0 0 0 0 0 19 | 0 }
+@EP80 = { 0 0 0 0 0 21 | 0 }
+@EP81 = { 0 0 0 0 0 22 | 0 }
+@EP82 = { 0 0 0 0 0 23 | 0 }
+@EP83 = { 0 0 0 0 0 25 | 0 }
+@EP84 = { 0 0 0 0 0 27 | 0 }
+@EP85 = { 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 -3 -3 3 3 3 3 3 3 -3 -3 -3 -3 -3 -3 3 3 3 3 3 3 -3 -3 -3 -3 -3 -3 3 3 3 3 3 3 -3 -3 -3 -3 -3 -3 3 3 3 3 3 3 -3 -3 -3 -3 -3 -3 3 3 3 3 3 3 -3 -3 -3 -3 -3 -3 3 3 3 3 3 3 -3 -3 -3 -3 -3 -3 3 3 3 3 | 0 }
+@EP86 = { 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 -3 -3 3 3 3 3 3 3 -3 -3 -3 -3 -3 -3 3 3 3 3 3 3 -3 -3 | 0 }
+@EP87 = { 0 0 0 0 0 14 | 0 }
+@EP88 = { 0 0 0 0 0 -14 | 0 }
+@EP89 = { 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 -3 -3 3 3 3 3 3 3 -3 -3 -3 -3 -3 -3 3 3 3 3 3 3 -3 -3 -3 -3 -3 -3 3 3 3 3 3 3 -3 -3 | 0 }
+@EP90 = { 0 1 0 0 0 1 -1 1 -1 1 -1 | 0 }
+@EP91 = { 0 1 3 0 | 0 }
+@EP92 = { 0 8 2 1 -1 1 1 0 | 0 }
+@EN0 = { 0 0 0 0 -6 | 0 }
+@EN1 = { 0 0 0 0 6 | 0 }
+
+@DPCM0 = { "bass_drum.dmc", 8, 0, 0 }
+
+// A - pulse 1
+A @t4,28 y16407,192 y267,1 SM /* CV3 speed 18 */ @@0 @v0 EP0 o4 g+#54 /* CV3 speed 1 */ @v0 EPOF g#9 @1 @v1
+A f+#2 @v1 f#2 @v1 e#2 @v1 d+#2 @v2 g#9 @v2 f+#2 @v2 f#2 @v2 e#2 @v2 d+#2 @v2 g#9 @v2 f+#2 @v2 f#2 @v2 e#2
+A r#3 @@0 @v0 EP1 a+#50 /* CV3 speed 1 */ @v0 EPOF a#9 @1 @v1 g+#2 @v1 g#2 @v1 f+#2 @v1 f#2 @v2 a#9 @v2 g+#2
+A @v2 g#2 @v2 f+#2 @v2 f#2 @v2 a#5 @v2 g+#1 @v2 g#1 @v2 f+#1 @v2 f#2 @@0 @v0 EP2 o5 c#42 /* CV3 speed 1 */
+A @v0 EPOF o4 b#9 @1 @v1 a+#2 @v1 a#2 @v1 g+#2 @v1 g#2 @v2 b#9 @v2 a+#2 @v2 a#2 @v2 g+#2 @v2 g#2 @v2 f+#2
+A @@0 @v0 EP3 o5 d#36 /* CV3 speed 1 */ @v0 EPOF c+#9 @1 @v3 c#2 @v3 o4 b#2 @v3 a+#2 @v3 a#2 @v2 o5 c+#9 @v2
+A c#2 @v2 o4 b#2 @v2 a+#2 @v2 a#2 @v2 g+#2 L D0 @@1 @v4 ENOF EPOF o4 f+#24 @v4 f#24 @v4 e#24 @v4 d+#24 @v4
+A d#24 @v4 d+#24 @v4 f+#24 @v4 f#24 @v4 e#24 @v4 d+#24 @v4 d#24 @v4 d+#24 @v4 f+#24 @v4 f#24 @v4 e#24 @v4
+A d+#24 @v4 d#24 @v4 d+#24 @v4 f+#24 @v4 f#24 @v4 e#24 @v4 d+#24 @v4 d#24 @v4 d+#24 @0 @v5 o3 b#6 @v5 EP4 o4
+A d#6 @v5 EN0 EPOF f#6 @v5 ENOF EP5 g+#6 @v5 EP6 b#6 @v5 EP7 o5 d#6 @v5 EP8 f#6 @v5 EP9 g+#6 @v5 EP10 b#6
+A @v5 EP11 o6 d#6 @v5 EP12 f#6 @v5 EP13 g+#6 @v5 EP14 b#6 @v5 EPOF g+#6 @v5 EP15 f#6 @v5 EP16 d#6 @v5 EP17
+A o5 b#6 @v5 EP18 g+#6 @v5 EP19 f#6 @v5 EP20 d#6 @v5 EP21 o4 b#6 @v5 EP22 g+#6 @v5 EP23 f#6 @v5 EP24 d#6 @v5
+A EN1 EPOF o3 b#6 @v5 ENOF o4 d#6 @v5 EN0 f#6 @v5 ENOF EP5 g+#6 @v5 EP6 b#6 @v5 EP7 o5 d#6 @v5 EP8 f#6 @v5
+A EP9 g+#6 @v5 EP10 b#6 @v5 EP11 o6 d#6 @v5 EP12 f#6 @v5 EP13 g+#6 @v5 EP14 b#6 @v5 EPOF g+#6 @v5 EP15 f#6
+A @v5 EP16 d#6 @v5 EP17 o5 b#6 @v5 EP18 g+#6 @v5 EP19 f#6 @v5 EP20 d#6 @v5 EP21 o4 b#6 @v5 EP22 g+#6 @v5
+A EP23 f#6 @v5 EP24 d#6 @v5 EP25 c#6 @v5 EP26 d+#6 @v5 EP27 f+#6 @v5 EP28 a#6 @v5 EP29 o5 c#6 @v5 EP30 d+#6
+A @v5 EP31 f+#6 @v5 EP32 a#6 @v5 EP33 o6 c#6 @v5 EP34 d+#6 @v5 EP35 f+#6 @v5 EP36 a#6 @v5 EP26 o7 c#6 @v5
+A EPOF o6 a#6 @v5 EP37 f+#6 @v5 EP38 d+#6 @v5 EP39 c#6 @v5 EP40 o5 a#6 @v5 EP41 f+#6 @v5 EP42 d+#6 @v5 EP43
+A c#6 @v5 EP44 o4 a#6 @v5 EP45 f+#6 @v5 EP46 d+#6 @v5 EPOF f+#6 @v5 EP28 a#6 @v5 EP29 o5 c#6 @v5 EP30 d+#6
+A @v5 EP31 f+#6 @v5 EP32 a#6 @v5 EP33 o6 c#6 @v5 EP34 d+#6 @v5 EP35 f+#6 @v5 EP36 a#6 @v5 EP26 o7 c#6 @v5
+A EP47 d+#6 @v5 EP48 f+#6 @v5 EPOF d+#6 @v5 EP49 c#6 @v5 EP50 o6 a#6 @v5 EP37 f+#6 @v5 EP38 d+#6 @v5 EP39
+A c#6 @v5 EP40 o5 a#6 @v5 EP41 f+#6 @v5 EP42 d+#6 @v5 EP43 c#6 @v5 EP44 o4 a#6 /* CV3 transpose +1 */ @@1
+A @v4 EPOF o4 g#24 @v4 f+#24 @v4 f#24 @v4 e#24 @v4 d+#24 @v4 e#24 @v4 g#24 @v4 f+#24 @v4 f#24 @v4 e#24 @v4
+A d+#24 @v4 e#24 @v4 g#24 @v4 f+#24 @v4 f#24 @v4 e#24 @v4 d+#24 @v4 e#24 @v4 g#24 @v4 f+#24 @v4 f#24 @v4
+A e#24 @v4 d+#24 @v4 e#24 /* CV3 transpose +1 */ @0 @v5 o6 c#6 @v5 EP51 o5 a#6 @v5 EP41 f+#6 @v5 EP42 d+#6
+A @v5 EP43 o5 c#6 @v5 EP44 o4 a#6 @v5 EP45 f+#6 @v5 EPOF a#6 @v5 EP29 o5 c#6 @v5 EP30 o5 d+#6 @v5 EP31 f+#6
+A @v5 EP32 a#6 @v5 EP33 o6 c#6 @v5 EPOF o5 a#6 @v5 EP41 f+#6 @v5 EP42 d+#6 @v5 EP43 o5 c#6 @v5 EP44 o4 a#6
+A @v5 EP45 f+#6 @v5 EPOF a#6 @v5 EP29 o5 c#6 @v5 EP30 o5 d+#6 @v5 EP31 f+#6 @v5 EP52 o6 c#6 @v5 EP31 o6 d+#6
+A @v5 EPOF o6 c#6 @v5 EP40 o5 a#6 @v5 EP41 f+#6 @v5 EP42 d+#6 @v5 EP43 o5 c#6 @v5 EP44 o4 a#6 @v5 EPOF o5
+A c#6 @v5 EP30 o5 d+#6 @v5 EP31 f+#6 @v5 EP32 a#6 @v5 EP33 o6 c#6 @v5 EP34 o6 d+#6 @v5 EPOF o6 c#6 @v5 EP40
+A o5 a#6 @v5 EP41 f+#6 @v5 EP42 d+#6 @v5 EP43 o5 c#6 @v5 EP44 o4 a#6 @v5 EPOF o5 c#6 @v5 EP30 o5 d+#6 @v5
+A EP31 f+#6 @v5 EP32 a#6 @v5 EP33 o6 c#6 @v5 EP53 o6 c+#6 @v5 EP54 o5 a+#6 @v5 EP55 g#6 @v5 EP56 e#6 @v5
+A EP57 c+#6 @v5 EP58 o4 a+#6 @v5 EP59 g#6 @v5 EPOF a+#6 @v5 EP60 o5 c+#6 @v5 EP61 e#6 @v5 EP62 g#6 @v5 EP63
+A a+#6 @v5 EP64 o6 c+#6 @v5 EPOF o5 a+#6 @v5 EP55 g#6 @v5 EP56 e#6 @v5 EP57 c+#6 @v5 EP58 o4 a+#6 @v5 EP59
+A g#6 @v5 EPOF a+#6 @v5 EP60 o5 c+#6 @v5 EP61 e#6 @v5 EP62 g#6 @v5 EP65 o6 c+#6 @v5 EP66 e#6 @v5 EPOF c+#6
+A @v5 EP67 o5 a+#6 @v5 EP55 g#6 @v5 EP56 e#6 @v5 EP57 c+#6 @v5 EP58 o4 a+#6 @v5 EPOF o5 c+#6 @v5 EP61 e#6
+A @v5 EP62 g#6 @v5 EP63 a+#6 @v5 EP66 o6 e#6 @v5 EP63 g#6 @v5 EPOF e#6 @v5 EP68 c+#6 @v5 EP67 o5 a+#6 @v5
+A EP55 g#6 @v5 EP56 e#6 @v5 EP69 o6 a+#6 @v5 EP70 g#6 @v5 EP15 e#6 @v5 EP68 c+#6 @v5 EP67 o5 a+#6 @v5 EP55
+A g#6 /* CV3 transpose +0 */
+
+// B - pulse 2
+B @t4,28 SM /* CV3 speed 18 */ @@0 @v0 EP0 o5 f#54 /* CV3 speed 1 */ @v0 EPOF e#9 @1 @v1 d+#2 @v1 d#2 @v1
+B c+#2 @v1 c#2 @v2 e#9 @v2 d+#2 @v2 d#2 @v2 c+#2 @v2 c#2 @v2 e#9 @v2 d+#2 @v2 d#2 @v2 c+#2 r#3 @@0 @v0 EP1
+B g#50 /* CV3 speed 1 */ @v0 EPOF f+#9 @1 @v1 f#2 @v1 e#2 @v1 d+#2 @v1 d#2 @v2 f+#9 @v2 f#2 @v2 e#2 @v2 d+#2
+B @v2 d#2 @v2 f+#5 @v2 f#1 @v2 e#1 @v2 d+#1 @v2 d#2 @@0 @v0 EP71 a#42 /* CV3 speed 1 */ @v0 EPOF g+#9 @1 @v1
+B g#2 @v1 f+#2 @v1 f#2 @v1 e#2 @v2 g+#9 @v2 g#2 @v2 f+#2 @v2 f#2 @v2 e#2 @v2 d+#2 @@0 @v0 EP72 b#36
+B /* CV3 speed 1 */ @v0 EPOF a+#9 @1 @v3 a#2 @v3 g+#2 @v3 g#2 @v3 f+#2 @v2 a+#9 @v2 g#2 @v2 f+#2 @v2 f#2 @v2
+B e#2 @v2 d+#2 L D0 @0 @v6 ENOF EPOF o5 a#6 @v6 EP73 g+#6 @v6 EP74 g#6 @v6 EP75 f+#6 @v6 EPOF g#6 @v6 EP76
+B g+#6 @v6 EP77 a#6 @v6 EPOF g+#6 @v6 EP74 g#6 @v6 EP75 f+#6 @v6 EPOF g#6 @v6 EP76 g+#6 @v6 EP77 a#6 @v6
+B EPOF g+#6 @v6 EP74 g#6 @v6 EP75 f+#6 @v6 EPOF g#6 @v6 EP76 g+#6 @v6 EP77 a#6 @v6 EPOF g+#6 @v6 EP74 g#6
+B @v6 EP75 f+#6 @v6 EPOF g#6 @v6 EP76 g+#6 @v6 EP77 a#6 @v6 EPOF g+#6 @v6 EP74 g#6 @v6 EP75 f+#6 @v6 EPOF
+B g#6 @v6 EP76 g+#6 @v6 EP77 a#6 @v6 EPOF g+#6 @v6 EP74 g#6 @v6 EP75 f+#6 @v6 EPOF g#6 @v6 EP76 g+#6 @v6
+B EP77 a#6 @v6 EPOF g+#6 @v6 EP74 g#6 @v6 EP75 f+#6 @v6 EPOF g#6 @v6 EP76 g+#6 @v6 EP77 a#6 @v6 EPOF g+#6
+B @v6 EP74 g#6 @v6 EP75 f+#6 @v6 EPOF g#6 @v6 EP76 g+#6 @v6 EP77 a#6 @v6 EPOF g+#6 @v6 EP74 g#6 @v6 EP75
+B f+#6 @v6 EPOF g#6 @v6 EP76 g+#6 @v6 EP77 a#6 @v6 EPOF g+#6 @v6 EP74 g#6 @v6 EP75 f+#6 @v6 EPOF g#6 @v6
+B EP76 g+#6 @v6 EP77 a#6 @v6 EPOF g+#6 @v6 EP74 g#6 @v6 EP75 f+#6 @v6 EPOF g#6 @v6 EP76 g+#6 @v6 EP77 a#6
+B @v6 EPOF g+#6 @v6 EP74 g#6 @v6 EP75 f+#6 @v6 EPOF g#6 @v6 EP76 g+#6 @v6 EP77 a#6 @v6 EPOF g+#6 @v6 EP74
+B g#6 @v6 EP75 f+#6 @v6 EPOF g#6 @v6 EP76 g+#6 @v6 EP77 a#6 @v6 EPOF g+#6 @v6 EP74 g#6 @v6 EP75 f+#6 @v6
+B EPOF g#6 @v6 EP76 g+#6 @v6 EP77 a#6 @v6 EPOF g+#6 @v6 EP74 g#6 @v6 EP75 f+#6 @v6 EP78 f#6 @v6 e#6 @v6 EP79
+B d+#6 @v6 EP80 d#6 @v6 EP81 c+#6 @v6 EP82 c#6 @v6 EP83 o4 b#6 @v6 EP84 a+#6 @3 @v7 EPOF o4 b#18 @v8 b#2 @v8
+B o5 c#2 @v8 c+#2 @v8 d#2 @v8 d+#2 @v8 e#2 @v8 f#4 /* CV3 speed 10 */ @v9 EP85 f#110 @v7 EPOF d#18 @v8 d#2
+B @v8 d+#2 @v8 e#2 @v8 f#2 @v8 f+#2 @v8 g#2 @v8 g+#4 /* CV3 speed 10 */ @v9 EP85 g+#110 @v7 EPOF c#18 @v8
+B c#2 @v8 c+#2 @v8 d#2 @v8 d+#2 @v8 e#2 @v8 f#2 @v8 f+#4 /* CV3 speed 10 */ @v9 EP85 f+#110 @v7 EPOF d+#18
+B @v8 d+#2 @v8 e#2 @v8 f#2 @v8 f+#2 @v8 g#2 @v8 g+#2 /* CV3 speed 6 */ @v8 EP86 a#54 @v10 EPOF g+#12 @v10
+B g#12 @v10 f+#12 @v10 f#12 @v10 e#12 /* CV3 transpose +1 */ @0 @v6 o5 a+#6 @v6 EP73 a#6 @v6 EP87 g+#6 @v6
+B EP74 g#6 @v6 EPOF g+#6 @v6 EP77 a#6 @v6 EP88 a+#6 @v6 EPOF a#6 @v6 EP87 g+#6 @v6 EP74 g#6 @v6 EPOF g+#6
+B @v6 EP77 a#6 @v6 EP88 a+#6 @v6 EPOF a#6 @v6 EP87 g+#6 @v6 EP74 g#6 @v6 EPOF g+#6 @v6 EP77 a#6 @v6 EP88
+B a+#6 @v6 EPOF a#6 @v6 EP87 g+#6 @v6 EP74 g#6 @v6 EPOF g+#6 @v6 EP77 a#6 @v6 EP88 a+#6 @v6 EPOF a#6 @v6
+B EP87 g+#6 @v6 EP74 g#6 @v6 EPOF g+#6 @v6 EP77 a#6 @v6 EP88 a+#6 @v6 EPOF a#6 @v6 EP87 g+#6 @v6 EP74 g#6
+B @v6 EPOF g+#6 @v6 EP77 a#6 @v6 EP88 a+#6 @v6 EPOF a#6 @v6 EP87 g+#6 @v6 EP74 g#6 @v6 EPOF g+#6 @v6 EP77
+B a#6 @v6 EP88 a+#6 @v6 EPOF a#6 @v6 EP87 g+#6 @v6 EP74 g#6 @v6 EPOF g+#6 @v6 EP77 a#6 @v6 EP88 a+#6 @v6
+B EPOF a#6 @v6 EP87 g+#6 @v6 EP74 g#6 @v6 EPOF g+#6 @v6 EP77 a#6 @v6 EP88 a+#6 @v6 EPOF a#6 @v6 EP87 g+#6
+B @v6 EP74 g#6 @v6 EPOF g+#6 @v6 EP77 a#6 @v6 EP88 a+#6 @v6 EPOF a#6 @v6 EP87 g+#6 @v6 EP74 g#6 @v6 EPOF
+B g+#6 @v6 EP77 a#6 @v6 EP88 a+#6 @v6 EPOF a#6 @v6 EP87 g+#6 @v6 EP74 g#6 @v6 EPOF g+#6 @v6 EP77 a#6 @v6
+B EP88 a+#6 @v6 EPOF a#6 @v6 EP87 g+#6 @v6 EP74 g#6 @v6 EPOF g+#6 @v6 EP77 a#6 @v6 EP88 a+#6 @v6 EPOF a#6
+B @v6 EP87 g+#6 @v6 EP74 g#6 @v6 EPOF g+#6 @v6 EP77 a#6 @v6 EP88 a+#6 @v6 EPOF a#6 @v6 EP87 g+#6 @v6 EP74
+B g#6 @v6 EP75 f+#6 @v6 EP78 f#6 @v6 e#6 @v6 EP79 d+#6 @v6 EP80 d#6 @v6 EP81 c+#6 @v6 EP82 o5 c#6 @v6 EP83
+B o4 b#6 /* CV3 transpose +1 */ @3 @v7 EPOF o5 c#18 @v8 c#2 @v8 o5 c+#2 @v8 d#2 @v8 d+#2 @v8 e#2 @v8 f#2 @v8
+B f+#4 /* CV3 speed 10 */ @v9 EP85 f+#110 @v7 EPOF d+#18 @v8 d+#2 @v8 e#2 @v8 f#2 @v8 f+#2 @v8 g#2 @v8 g+#2
+B @v8 a#4 /* CV3 speed 10 */ @v9 EP85 a#110 @v7 EPOF c+#18 @v8 c+#2 @v8 d#2 @v8 d+#2 @v8 e#2 @v8 f#2 @v8
+B f+#2 @v8 g#4 /* CV3 speed 10 */ @v9 EP85 g#110 @v7 EPOF e#18 @v8 e#2 @v8 f#2 @v8 f+#2 @v8 g#2 @v8 g+#2 @v8
+B a#2 /* CV3 speed 6 */ @v8 EP89 a+#66 @v10 EPOF a#12 @v10 a+#12 @v10 a#12 @v10 a+#12 /* CV3 transpose +0 */
+
+// C - triangle
+C @t4,28 /* CV3 speed 27 */ y263,65 y264,16 o3 f#27 g#27 /* CV3 speed 26 */ g+#26 a#26 /* CV3 speed 25 */
+C g#25 /* CV3 speed 24 */ a#24 /* CV3 speed 23 */ a+#23 /* CV3 speed 22 */ b#22 /* CV3 speed 21 */ y263,57
+C y264,0 a#21 /* CV3 speed 20 */ b#20 /* CV3 speed 19 */ y263,53 o4 c#19 /* CV3 speed 18 */ y263,49 c+#18 o3
+C b#18 o4 c#18 c+#18 d#18 L y263,144 y264,0 o4 c#72 o3 f+#72 a#72 o4 d+#24 d#24 c+#24 c#72 o3 f+#72 a#72
+C d+#72 y263,66 y264,16 o4 d#12 c#12 o3 b#12 a#12 y263,144 g+#36 y263,66 a#12 b#12 o4 c#12 d#12 e#12 f#12
+C e#12 d#12 c#12 y263,144 o3 b#36 y263,66 o4 c+#12 d#12 e#12 f#12 d#12 d+#12 c+#12 c#12 o3 a+#12 y263,144
+C a#36 y263,66 a+#12 o4 c#12 c+#12 d+#12 f#12 f+#12 f#12 d+#12 c+#12 y263,144 c#36 y263,66 c+#12 d+#12 f#12
+C f+#12 d+#12 /* CV3 transpose +1 */ y263,144 y264,0 o4 c+#72 o3 g#72 a+#72 o4 e#24 d+#24 d#24 c+#72 o3 g#72
+C a+#72 e#72 /* CV3 transpose +1 */ y263,66 y264,16 o4 d+#12 c+#12 o4 c#12 o3 a+#12 y263,144 a#36 y263,66
+C a+#12 o4 c#12 o4 c+#12 d+#12 f#12 f+#12 f#12 d+#12 c+#12 y263,144 o4 c#36 y263,66 o4 d#12 d+#12 f#12 f+#12
+C d+#12 e#12 d#12 c+#12 o3 b#12 y263,144 a+#36 y263,66 b#12 o4 c+#12 d#12 e#12 f+#12 g#12 f+#12 e#12 d#12
+C y263,144 c+#48 y263,66 o4 c#12 o4 c+#12 o4 c#12 o4 c+#12 /* CV3 transpose +0 */
+
+// D - noise percussion
+D @t4,28 w#1 @v11 EP90 n2,#16 w#10 @v12 EP91 n5,#27 @v13 EP92 n14,#26 @v12 EP91 n5,#26 w#1 @v11 EP90 n2,#16
+D w#8 @v12 EP91 n5,#24 @v13 EP92 n14,#24 @v12 EP91 n5,#21 w#1 @v11 EP90 n2,#16 w#4 @v12 EP91 n5,#21 @v13
+D EP92 n14,#18 @v12 EP91 n5,#18 w#1 @v11 EP90 n2,#5 w#6 w#6 @v12 EP91 n5,#6 @v12 EP91 n5,#6 @v12 EP91 n5,#6
+D @v13 EP92 n14,#6 w#6 @v12 EP91 n5,#6 @v12 EP91 n5,#6 @v12 EP91 n5,#6 @v12 EP91 n5,#6 L w#1 @v12 EP91 n5,#5
+D w#30 @v12 EP91 n5,#36 @v13 EP92 n14,#36 @v12 EP91 n5,#36 w#1 @v12 EP91 n5,#5 w#30 @v12 EP91 n5,#36 @v13
+D EP92 n14,#12 @v13 EP92 n14,#12 w#12 @v12 EP91 n5,#36 w#1 @v12 EP91 n5,#5 w#30 @v12 EP91 n5,#36 @v13 EP92
+D n14,#36 @v12 EP91 n5,#36 w#1 @v12 EP91 n5,#5 w#30 @v12 EP91 n5,#36 @v13 EP92 n14,#12 @v13 EP92 n14,#12
+D w#12 @v12 EP91 n5,#36 w#1 @v12 EP91 n5,#5 w#30 @v12 EP91 n5,#36 @v13 EP92 n14,#36 @v12 EP91 n5,#36 w#1
+D @v12 EP91 n5,#5 w#30 @v12 EP91 n5,#36 @v13 EP92 n14,#12 @v13 EP92 n14,#12 w#12 @v12 EP91 n5,#36 w#1 @v12
+D EP91 n5,#5 w#30 @v12 EP91 n5,#36 @v13 EP92 n14,#36 @v12 EP91 n5,#36 w#1 @v12 EP91 n5,#5 w#30 @v12 EP91
+D n5,#36 @v13 EP92 n14,#12 @v13 EP92 n14,#12 w#12 @v12 EP91 n5,#36 w#1 @v12 EP91 n5,#5 w#30 @v12 EP91 n5,#36
+D @v13 EP92 n14,#36 @v12 EP91 n5,#36 w#1 @v12 EP91 n5,#5 w#30 @v12 EP91 n5,#36 @v13 EP92 n14,#12 @v13 EP92
+D n14,#12 w#12 @v12 EP91 n5,#36 w#1 @v12 EP91 n5,#5 w#30 @v12 EP91 n5,#36 @v13 EP92 n14,#36 @v12 EP91 n5,#36
+D w#1 @v12 EP91 n5,#5 w#30 @v12 EP91 n5,#36 @v13 EP92 n14,#12 @v13 EP92 n14,#12 w#12 @v12 EP91 n5,#36 w#1
+D @v12 EP91 n5,#5 w#30 @v12 EP91 n5,#36 @v13 EP92 n14,#36 @v12 EP91 n5,#36 w#1 @v12 EP91 n5,#5 w#30 @v12
+D EP91 n5,#36 @v13 EP92 n14,#12 @v13 EP92 n14,#12 w#12 @v12 EP91 n5,#36 w#1 @v12 EP91 n5,#5 w#30 @v12 EP91
+D n5,#36 @v13 EP92 n14,#36 @v12 EP91 n5,#36 w#1 @v12 EP91 n5,#5 w#30 @v12 EP91 n5,#36 @v13 EP92 n14,#12 @v13
+D EP92 n14,#12 @v12 EP91 n5,#12 w#1 @v11 EP90 n2,#11 w#1 @v11 EP90 n2,#11 w#1 @v11 EP90 n2,#11
+
+// E - DPCM percussion
+E @t4,28 n0,#1 w#16 w#10 w#27 w#26 w#26 n0,#1 w#16 w#8 w#24 w#24 w#21 n0,#1 w#16 w#4 w#21 w#18 w#18 n0,#1
+E w#5 w#6 w#6 w#6 w#6 w#6 w#6 w#6 w#6 w#6 w#6 w#6 L n0,#1 w#5 w#30 w#36 w#36 w#36 n0,#1 w#5 w#30 w#36 w#12
+E w#12 w#12 w#36 n0,#1 w#5 w#30 w#36 w#36 w#36 n0,#1 w#5 w#30 w#36 w#12 w#12 w#12 w#36 n0,#1 w#5 w#30 w#36
+E w#36 w#36 n0,#1 w#5 w#30 w#36 w#12 w#12 w#12 w#36 n0,#1 w#5 w#30 w#36 w#36 w#36 n0,#1 w#5 w#30 w#36 w#12
+E w#12 w#12 w#36 n0,#1 w#5 w#30 w#36 w#36 w#36 n0,#1 w#5 w#30 w#36 w#12 w#12 w#12 w#36 n0,#1 w#5 w#30 w#36
+E w#36 w#36 n0,#1 w#5 w#30 w#36 w#12 w#12 w#12 w#36 n0,#1 w#5 w#30 w#36 w#36 w#36 n0,#1 w#5 w#30 w#36 w#12
+E w#12 w#12 w#36 n0,#1 w#5 w#30 w#36 w#36 w#36 n0,#1 w#5 w#30 w#36 w#12 w#12 w#12 n0,#1 w#11 n0,#1 w#11
+E n0,#1 w#11

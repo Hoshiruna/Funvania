@@ -2,7 +2,7 @@
 *NEXXT 3.3.2/
 *revamp/
 *.nes
-/sfx/mml/password_demo.generated.asm
+*.nsf
 *.sfc
 *.smc
 *.srm
@@ -16,10 +16,3 @@
 /tools/music/mml-watch-gui/nsfplay/plugins/in_yansf.ini
 /tools/music/ppmck/bin/define.inc
 /tools/music/ppmck/bin/effect.h
-
-# Audio ASM exported from the local base ROM
-/sfx/bgm/
-/sfx/effects/
-/sfx/dpcm/
-/sfx/local.asm
-/sfx/shared.asm
